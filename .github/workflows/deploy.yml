@@ -28,8 +28,10 @@ jobs:
       - name: 先跑测试（部署前最后一道关）
         run: node --test tests/core.test.js
 
-      - name: 配置 Pages
+      - name: 配置 Pages（自动启用）
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: 打包静态站点
         uses: actions/upload-pages-artifact@v3
