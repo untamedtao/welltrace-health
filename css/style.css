@@ -89,7 +89,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* 进度环 */
 .ring-center { display: grid; place-items: center; padding: 8px 0; }
 .ring { width: 150px; height: 150px; }
-.ring-label { position: absolute; text-align: center; }
+.ring-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 100%; }
 .ring-wrap { position: relative; display: inline-block; }
 .ring-label b { font-size: 26px; display: block; }
 .ring-label small { color: var(--text-sub); font-size: 12px; }

@@ -73,14 +73,14 @@
         <div class="topbar-title">衡迹 <span>WellTrace</span></div>
         <div class="topbar-date">${S.today()}</div>
       </header>
-      <main class="content" id="content"></main>
-      <nav class="bottombar">${NAV.map(n => `<a href="#/${n.id}" class="${n.id === active ? 'active' : ''}"><span>${n.icon}</span>${n.label}</a>`).join('')}</nav>
+      <main class="content" id="content">
     `;
   }
 
   function render(active, html) {
     const app = $('#app');
-    app.innerHTML = shell(active) + html;
+    const bottombar = `<nav class="bottombar">${NAV.map(n => `<a href="#/${n.id}" class="${n.id === active ? 'active' : ''}"><span>${n.icon}</span>${n.label}</a>`).join('')}</nav>`;
+    app.innerHTML = shell(active) + html + '</main>' + bottombar;
     const menuBtn = $('#menuBtn');
     if (menuBtn) menuBtn.onclick = () => $('.sidebar').classList.toggle('open');
     bindCommon();
