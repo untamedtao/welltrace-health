@@ -1,0 +1,36 @@
+name: CI — 测试守门员
+
+# 任何 push 和 PR 都跑测试；测试不过，PR 不能合并、main 不会部署。
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 语法检查
+        run: |
+          node -e "const fs=require('fs');['js/core.js','js/store.js','js/app.js'].forEach(f=>{new Function(fs.readFileSync(f,'utf8'));console.log('OK',f)})"
+
+      - name: 运行单元测试
+        run: node --test tests/core.test.js
+
+      - name: 校验静态资源齐全
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -f js/core.js
+          test -f js/store.js
+          test -f js/app.js
+          echo "所有静态资源齐全"
